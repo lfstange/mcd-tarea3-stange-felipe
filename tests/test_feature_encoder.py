@@ -106,7 +106,13 @@ class TestFeatureEncoder(unittest.TestCase):
           (falta "BOG")
         - Verificar que se lanza un ValueError (usar self.assertRaises)
         """
-        self.fail("TODO: implementar este test")
+
+        encoder = FeatureEncoder()
+        df = make_sample_df()
+        with self.assertRaises(ValueError):
+            encoder.label_encode(df, "city", mapping={"SCL": 0, "LPZ": 1})
+
+
 
     def test_bin_numeric_assigns_expected_labels(self):
         """Test que verifica que bin_numeric agrega la columna de intervalos correcta.
