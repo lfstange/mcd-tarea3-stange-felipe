@@ -69,7 +69,14 @@ class TestFeatureEncoder(unittest.TestCase):
         - Verificar que cada fila suma exactamente 1 en las columnas indicadoras
           (usar numpy.testing.assert_array_equal o comparar con una lista con self.assertEqual)
         """
-        self.fail("TODO: implementar este test")
+        encoder = FeatureEncoder()
+        df = make_sample_df()
+        result = encoder.one_hot(df, "city")
+        self.assertNotIn("city", result.columns)
+        self.assertIn("city_BOG", result.columns)
+        self.assertIn("city_LPZ", result.columns)
+        self.assertIn("city_SCL", result.columns)
+        self.assertEqual(list(result["city_BOG"] + result["city_LPZ"] + result["city_SCL"]), [1, 1, 1, 1])
 
     def test_one_hot_raises_keyerror_for_unknown_column(self):
         """Test que verifica que one_hot lanza KeyError con una columna inexistente.
