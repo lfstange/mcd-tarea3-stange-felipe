@@ -42,5 +42,5 @@ Una suite correcta hace que **al menos un test falle** en este modo.
 
 ### Resultado de la prueba de mutación
 
-**Test que detectó el bug:** `test_mae_basic_case`
-**Bug:** en la función `mae` del mutante (`src/mutants/metrics_utils_m1. y`), la línea `return float(np.mean(a - b))` no usa `np.abs`, por lo que los errores negativos y positivos se cancelan y el MAE da un valor incorrecto(en el test dio -0.333 en vez de 1.0).
+- **Test que detectó el bug:** `test_mae_basic_case`
+- **Bug:** en la función `mae` del mutante (`src/mutants/metrics_utils_m1.py`), la línea `return float(np.mean(a - b))` no usa `np.abs`, por lo que los errores negativos y positivos se cancelan y el MAE da un valor incorrecto (en el test dio -0.333 en vez de 1.0).
