@@ -94,7 +94,11 @@ class TestFeatureEncoder(unittest.TestCase):
         - Construir la Serie esperada: BOG->0, LPZ->1, SCL->2, con name="city_code" y dtype int64
         - Comparar con pandas.testing.assert_series_equal
         """
-        self.fail("TODO: implementar este test")
+        encoder = FeatureEncoder()
+        df = make_sample_df()
+        result = encoder.label_encode(df, "city")
+        expected = pd.Series([2, 1, 2, 0], name="city_code", dtype="int64")
+        pdt.assert_series_equal(result, expected)
 
     def test_label_encode_raises_valueerror_for_unseen_category(self):
         """Test que verifica que label_encode lanza ValueError cuando el mapping
@@ -160,7 +164,12 @@ class TestFeatureEncoder(unittest.TestCase):
           (usar pandas.testing.assert_frame_equal)
         - Verificar que "age_bin" NO está en las columnas del original (usar self.assertNotIn)
         """
-        self.fail("TODO: implementar este test")
+        encoder = FeatureEncoder()
+        df = make_sample_df()
+        original_df = df.copy()
+        encoder.bin_numeric(df, "age", edges=[0, 18, 65, 120], labels=["young", "adult", "senior"])
+        pdt.assert_frame_equal(df, original_df)
+        self.assertNotIn("age_bin", df.columns)
 
 
 if __name__ == "__main__":
