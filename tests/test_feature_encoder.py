@@ -82,7 +82,7 @@ class TestFeatureEncoder(unittest.TestCase):
         encoder = FeatureEncoder()
         df = make_sample_df()
         with self.assertRaises(KeyError):
-            self.encoder.one_hot(df, "country")    
+            encoder.one_hot(df, "country")
 
     def test_label_encode_assigns_codes_in_sorted_order(self):
         """Test que verifica que label_encode, sin mapping, asigna códigos
